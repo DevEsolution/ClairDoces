@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claire Doces | Cardápio Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Claire Doces 🍰</h1>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="filters container">
+        <button class="filter-btn active" onclick="filterProducts(event, 'todos')">Todos</button>
+        <button class="filter-btn" onclick="filterProducts(event, 'bolos')">Bolos</button>
+        <button class="filter-btn" onclick="filterProducts(event, 'tortas')">Tortas</button>
+        <button class="filter-btn" onclick="filterProducts(event, 'doces')">Docinhos</button>
+    </section>
+
+    <main class="container">
+        <div id="menu-grid" class="menu-grid">
+            <!-- Os produtos serão inseridos aqui pelo JavaScript -->
+        </div>
+    </main>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Seu Pedido</h2>
+                <span class="close-btn" onclick="toggleCart()">&times;</span>
+            </div>
+            <div id="cart-items" class="cart-items">
+                <p class="empty-cart">Seu carrinho está vazio.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total">Total: <span id="cart-total">R$ 0,00</span></div>
+                
+                <input type="text" id="client-name" placeholder="Seu Nome" required>
+                <input type="text" id="client-address" placeholder="Endereço de Entrega" required>
+                <select id="delivery-neighborhood">
+                    <option value="">Selecione o Bairro</option>
+                    <option value="Centro">Centro</option>
+                    <option value="Zona Sul">Zona Sul</option>
+                    <option value="Zona Norte">Zona Norte</option>
+                    <option value="Zona Leste">Zona Leste</option>
+                    <option value="Zona Oeste">Zona Oeste</option>
+                </select>
+                <select id="payment-method">
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão">Cartão (Maquininha)</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+
+                <button class="checkout-btn" onclick="finalizeOrder()">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar Pedido no WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
